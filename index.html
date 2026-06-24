@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purrfect Day - Index</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:40px;
+    text-align:center;
+    color:white;
+}
+
+h1{
+    margin-bottom:10px;
+    font-size:40px;
+}
+
+.subtitle{
+    margin-bottom:30px;
+    opacity:.8;
+}
+
+.pages{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.page-card{
+    background:rgba(255,255,255,0.15);
+    padding:25px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.page-card:hover{
+    transform:translateY(-8px);
+    background:rgba(255,255,255,0.25);
+}
+
+.page-card h2{
+    margin-bottom:10px;
+}
+
+.loading{
+    display:none;
+    margin-top:25px;
+}
+
+.spinner{
+    width:50px;
+    height:50px;
+    border:5px solid rgba(255,255,255,.3);
+    border-top:5px solid white;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin:auto;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📖 Purrfect Day</h1>
+    <p class="subtitle">Choose a page to continue</p>
+
+    <div class="pages">
+
+        <div class="page-card" onclick="openPage('dashboard.html')">
+            <h2>🏠 Dashboard</h2>
+            <p>Main Overview</p>
+        </div>
+
+        <div class="page-card" onclick="openPage('tracker.html')">
+            <h2>✅ Habit Tracker</h2>
+            <p>Track Daily Habits</p>
+        </div>
+
+        <div class="page-card" onclick="openPage('ai.html')">
+            <h2>🤖 AI Assistant</h2>
+            <p>Talk with AI Coach</p>
+        </div>
+
+        <div class="page-card" onclick="openPage('journal.html')">
+            <h2>📔 Journal</h2>
+            <p>Write Daily Notes</p>
+        </div>
+
+        <div class="page-card" onclick="openPage('analytics.html')">
+            <h2>📊 Analytics</h2>
+            <p>View Progress</p>
+        </div>
+
+        <div class="page-card" onclick="openPage('settings.html')">
+            <h2>⚙️ Settings</h2>
+            <p>Customize App</p>
+        </div>
+
+    </div>
+
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p style="margin-top:15px;">Opening Page...</p>
+    </div>
+
+</div>
+
+<script>
+
+function openPage(page){
+
+    document.getElementById("loading").style.display="block";
+
+    setTimeout(() => {
+        window.location.href = page;
+    }, 2500);
+
+}
+
+</script>
+
+</body>
+</html>

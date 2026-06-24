@@ -1,0 +1,249 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#667eea,#764ba2);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:700px;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+h1{
+text-align:center;
+margin-bottom:25px;
+color:#333;
+}
+
+.setting{
+margin-bottom:25px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+font-weight:600;
+}
+
+input,select{
+width:100%;
+padding:12px;
+border:1px solid #ddd;
+border-radius:10px;
+font-size:16px;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:15px;
+margin-top:10px;
+}
+
+.save-btn{
+background:#4CAF50;
+color:white;
+}
+
+.reset-btn{
+background:#ff4444;
+color:white;
+}
+
+.home-btn{
+background:#667eea;
+color:white;
+width:100%;
+margin-top:15px;
+}
+
+.dark{
+background:#121212;
+color:white;
+}
+
+.dark .container{
+background:#1e1e1e;
+color:white;
+}
+
+.dark input,
+.dark select{
+background:#2c2c2c;
+color:white;
+border:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⚙️ Settings</h1>
+
+<div class="setting">
+<label>👤 User Name</label>
+<input
+type="text"
+id="username"
+placeholder="Enter your name">
+</div>
+
+<div class="setting">
+<label>🎨 Theme Color</label>
+
+<select id="themeColor">
+<option value="#667eea">Purple</option>
+<option value="#4CAF50">Green</option>
+<option value="#ff9800">Orange</option>
+<option value="#ff4081">Pink</option>
+</select>
+</div>
+
+<div class="setting">
+<label>🌙 Dark Mode</label>
+
+<select id="darkMode">
+<option value="off">Light Mode</option>
+<option value="on">Dark Mode</option>
+</select>
+</div>
+
+<button
+class="save-btn"
+onclick="saveSettings()">
+💾 Save Settings
+</button>
+
+<button
+class="reset-btn"
+onclick="resetData()">
+🗑️ Reset All Data
+</button>
+
+<button
+class="home-btn"
+onclick="window.location.href='index.html'">
+🏠 Back To Home
+</button>
+
+</div>
+
+<script>
+
+function loadSettings(){
+
+const username =
+localStorage.getItem("username");
+
+const theme =
+localStorage.getItem("theme");
+
+const dark =
+localStorage.getItem("darkMode");
+
+if(username)
+document.getElementById("username").value =
+username;
+
+if(theme)
+document.getElementById("themeColor").value =
+theme;
+
+if(dark==="on"){
+document.getElementById("darkMode").value="on";
+document.body.classList.add("dark");
+}
+
+}
+
+function saveSettings(){
+
+const username =
+document.getElementById("username").value;
+
+const theme =
+document.getElementById("themeColor").value;
+
+const dark =
+document.getElementById("darkMode").value;
+
+localStorage.setItem(
+"username",
+username
+);
+
+localStorage.setItem(
+"theme",
+theme
+);
+
+localStorage.setItem(
+"darkMode",
+dark
+);
+
+if(dark==="on"){
+document.body.classList.add("dark");
+}else{
+document.body.classList.remove("dark");
+}
+
+alert("Settings Saved Successfully ✅");
+
+}
+
+function resetData(){
+
+const confirmReset =
+confirm(
+"Are you sure? All habits, journal entries and settings will be deleted."
+);
+
+if(confirmReset){
+
+localStorage.clear();
+
+alert("All Data Deleted 🗑️");
+
+location.reload();
+
+}
+
+}
+
+loadSettings();
+
+</script>
+
+</body>
+</html>
+```

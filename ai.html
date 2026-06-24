@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Assistant</title>
+<style>
+body{
+font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,#6a11cb,#2575fc);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:80%;
+max-width:700px;
+background:white;
+padding:20px;
+border-radius:20px;
+}
+
+h1{
+text-align:center;
+}
+
+#chat{
+height:400px;
+overflow-y:auto;
+border:1px solid #ddd;
+padding:15px;
+margin-bottom:15px;
+border-radius:10px;
+}
+
+input{
+width:80%;
+padding:12px;
+}
+
+button{
+padding:12px;
+background:#2575fc;
+color:white;
+border:none;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🤖 AI Coach</h1>
+
+<div id="chat"></div>
+
+<input id="question" placeholder="Ask AI anything...">
+<button onclick="askAI()">Send</button>
+
+</div>
+
+<script>
+
+async function askAI(){
+
+const q=document.getElementById("question").value;
+
+const chat=document.getElementById("chat");
+
+chat.innerHTML+=`
+<p><b>You:</b> ${q}</p>
+`;
+
+document.getElementById("question").value="";
+
+chat.innerHTML+=`
+<p><b>AI:</b> Connect Gemini API Here</p>
+`;
+
+}
+</script>
+
+</body>
+</html>

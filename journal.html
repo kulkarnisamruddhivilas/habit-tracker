@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Journal</title>
+
+<style>
+
+body{
+font-family:Poppins,sans-serif;
+background:url('https://images.unsplash.com/photo-1455390582262-044cdead277a');
+background-size:cover;
+margin:0;
+padding:40px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+}
+
+textarea{
+width:100%;
+height:350px;
+padding:15px;
+font-size:18px;
+}
+
+button{
+padding:12px 20px;
+background:#4CAF50;
+color:white;
+border:none;
+cursor:pointer;
+margin-top:10px;
+}
+
+.entry{
+background:#f4f4f4;
+padding:15px;
+margin-top:10px;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📔 My Journal</h1>
+
+<textarea id="journal"></textarea>
+
+<button onclick="saveJournal()">
+Save Entry
+</button>
+
+<div id="entries"></div>
+
+</div>
+
+<script>
+
+function saveJournal(){
+
+const text=
+document.getElementById("journal").value;
+
+if(text==="") return;
+
+let entries=
+JSON.parse(
+localStorage.getItem("journal")
+) || [];
+
+entries.unshift(text);
+
+localStorage.setItem(
+"journal",
+JSON.stringify(entries)
+);
+
+document.getElementById("journal").value="";
+
+loadEntries();
+
+}
+
+function loadEntries(){
+
+let entries=
+JSON.parse(
+localStorage.getItem("journal")
+)||[];
+
+const div=
+document.getElementById("entries");
+
+div.innerHTML="";
+
+entries.forEach(e=>{
+
+div.innerHTML+=`
+<div class="entry">
+${e}
+</div>
+`;
+
+});
+
+}
+
+loadEntries();
+
+</script>
+
+</body>
+</html>

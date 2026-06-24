@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Habit Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+padding:30px;
+background:linear-gradient(rgba(8,15,40,.8),rgba(8,15,40,.8)),
+url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920");
+background-size:cover;
+background-position:center;
+color:white;
+}
+
+.dashboard-container{
+max-width:1300px;
+margin:auto;
+}
+
+.hero,
+.card,
+.stat-card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+border-radius:20px;
+border:1px solid rgba(255,255,255,.1);
+}
+
+.hero{
+padding:35px;
+margin-bottom:25px;
+}
+
+.hero h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-bottom:25px;
+}
+
+.stat-card{
+padding:20px;
+text-align:center;
+}
+
+.stat-number{
+font-size:32px;
+font-weight:700;
+color:#7c5cff;
+}
+
+.card{
+padding:25px;
+margin-bottom:25px;
+}
+
+.main-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+.progress-wrapper{
+display:flex;
+justify-content:center;
+}
+
+.progress-circle{
+width:180px;
+height:180px;
+border-radius:50%;
+background:
+conic-gradient(#7c5cff 288deg,
+rgba(255,255,255,.15) 288deg);
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.progress-inner{
+width:135px;
+height:135px;
+background:#111827;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+font-weight:bold;
+}
+
+.ai-box{
+padding:15px;
+border-radius:15px;
+background:rgba(124,92,255,.15);
+line-height:1.7;
+}
+
+.ai-btn{
+padding:12px 18px;
+border:none;
+border-radius:10px;
+background:#7c5cff;
+color:white;
+cursor:pointer;
+margin-top:15px;
+}
+
+.ai-btn:hover{
+opacity:.9;
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+margin-top:10px;
+margin-bottom:10px;
+}
+
+#habitList{
+list-style:none;
+}
+
+.habit-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px;
+margin-top:10px;
+background:rgba(255,255,255,.08);
+border-radius:10px;
+}
+
+.delete-btn{
+background:red;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.live-item{
+display:flex;
+justify-content:space-between;
+padding:12px;
+margin-top:10px;
+background:rgba(255,255,255,.08);
+border-radius:10px;
+}
+
+@media(max-width:900px){
+.main-grid{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:28px;
+}
+}
+</style>
+
+</head>
+
+<body>
+<div class="progress-circle" id="progressCircle">
+    <div class="progress-inner" id="progressText">0%</div>
+</div>
+
+
+
+<div class="dashboard-container">
+
+<div class="hero">
+<h1 id="welcome">🚀 Welcome Back!</h1>
+<p>Track habits, improve daily and achieve your goals.</p>
+</div>
+
+<div class="card">
+<h2>👤 Profile Settings</h2>
+
+<input id="username" type="text" placeholder="Enter your name">
+<input id="xpInput" type="number" placeholder="XP">
+
+<button class="ai-btn" onclick="saveProfile()">💾 Save Profile</button>
+
+</div>
+
+<div class="card">
+<h2>✅ Add Habit</h2>
+
+<input id="habitInput" type="text" placeholder="Add New Habit">
+
+<button class="ai-btn" onclick="addHabit()">Add Habit</button>
+
+<ul id="habitList"></ul>
+</div>
+
+<div class="card">
+<h2>📝 Daily Notes</h2>
+
+<textarea id="notes" rows="6" placeholder="Write your thoughts..."></textarea>
+
+<button class="ai-btn" onclick="saveNotes()">Save Notes</button>
+
+</div>
+
+<div class="stats-grid">
+
+<div class="stat-card">
+<h3>🔥 Current Streak</h3>
+<div class="stat-number">12</div>
+</div>
+
+<div class="stat-card">
+<h3>✅ Habits Done</h3>
+<div class="stat-number">8/10</div>
+</div>
+
+<div class="stat-card">
+<h3>🏆 Level</h3>
+<div class="stat-number">7</div>
+</div>
+
+<div class="stat-card">
+<h3>⭐ XP</h3>
+<div class="stat-number" id="xpCard">1540</div>
+</div>
+
+</div>
+
+<div class="main-grid">
+
+<div class="card">
+<h2>🎯 Today's Progress</h2>
+
+<div class="progress-circle" id="progressCircle">
+    <div class="progress-inner" id="progressText">0%</div>
+</div>
+
+
+<div class="card">
+<h2>🤖 AI Coach</h2>
+
+<div class="ai-box" id="aiMessage">
+Welcome! Add habits to get smart suggestions.
+</div>
+
+<input
+id="aiInput"
+type="text"
+placeholder="How are you feeling today?"
+>
+
+<button class="ai-btn" onclick="askAI()">
+Ask AI
+</button>
+
+</div>
+
+
+<div class="card">
+<h2>💡 Daily Motivation</h2>
+
+<p>
+Success is the sum of small efforts repeated day after day.
+</p>
+</div>
+
+<div class="card">
+<h2>📊 Live Status</h2>
+
+<div class="live-item">
+<span>Current Time</span>
+<strong id="clock"></strong>
+</div>
+
+<div class="live-item">
+<span>Goal Status</span>
+<strong>Almost Done 🚀</strong>
+</div>
+
+<div class="live-item">
+<span>Mood</span>
+<strong>Productive 😎</strong>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function updateClock(){
+document.getElementById("clock").innerText =
+new Date().toLocaleTimeString();
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+function saveProfile(){
+
+const name =
+document.getElementById("username").value;
+
+const xp =
+document.getElementById("xpInput").value;
+
+localStorage.setItem("userName",name);
+localStorage.setItem("xp",xp);
+
+loadProfile();
+
+alert("Profile Saved!");
+}
+
+function loadProfile(){
+
+const name =
+localStorage.getItem("userName") || "User";
+
+const xp =
+localStorage.getItem("xp") || "1540";
+
+document.getElementById("username").value = name;
+document.getElementById("xpInput").value = xp;
+
+document.getElementById("welcome").innerHTML =
+`🚀 Welcome Back, ${name}!`;
+
+document.getElementById("xpCard").innerText = xp;
+}
+
+function addHabit(){
+
+const habit =
+document.getElementById("habitInput").value;
+
+if(!habit) return;
+
+const habits =
+JSON.parse(localStorage.getItem("habits")) || [];
+
+habits.push(habit);
+
+localStorage.setItem(
+"habits",
+JSON.stringify(habits)
+);
+
+document.getElementById("habitInput").value="";
+
+renderHabits();
+}
+
+function renderHabits(){
+
+const habits =
+JSON.parse(localStorage.getItem("habits")) || [];
+
+const list =
+document.getElementById("habitList");
+
+list.innerHTML="";
+
+habits.forEach((habit,index)=>{
+
+list.innerHTML += `
+<li class="habit-item">
+<span>${habit}</span>
+<button class="delete-btn" onclick="deleteHabit(${index})">Delete</button>
+</li>
+`;
+
+});
+}
+
+function deleteHabit(index){
+
+const habits =
+JSON.parse(localStorage.getItem("habits")) || [];
+
+habits.splice(index,1);
+
+localStorage.setItem(
+"habits",
+JSON.stringify(habits)
+);
+
+renderHabits();
+}
+
+function saveNotes(){
+
+localStorage.setItem(
+"dailyNotes",
+document.getElementById("notes").value
+);
+
+alert("Notes Saved!");
+}
+
+function loadNotes(){
+
+document.getElementById("notes").value =
+localStorage.getItem("dailyNotes") || "";
+}
+
+loadProfile();
+renderHabits();
+loadNotes();
+function updateProgress(){
+
+const habits =
+JSON.parse(localStorage.getItem("habits")) || [];
+
+const total = habits.length;
+
+let percent = 0;
+
+if(total>0){
+percent = Math.min(100,total*10);
+}
+
+document.getElementById("progressText").innerText =
+percent + "%";
+
+document.getElementById("progressCircle").style.background =
+`conic-gradient(
+#7c5cff ${percent*3.6}deg,
+rgba(255,255,255,.15) ${percent*3.6}deg
+)`;
+}
+
+function askAI(){
+
+const msg =
+document.getElementById("aiInput").value.toLowerCase();
+
+let reply =
+"Keep going! Small habits create big results 🚀";
+
+if(msg.includes("lazy"))
+reply =
+"Start with a 5 minute task and build momentum 🔥";
+
+else if(msg.includes("study"))
+reply =
+"Use the Pomodoro technique: 25 min focus + 5 min break 📚";
+
+else if(msg.includes("tired"))
+reply =
+"Take a short break, drink water and continue 💧";
+
+document.getElementById("aiMessage").innerHTML =
+reply;
+}
+
+const oldAddHabit = addHabit;
+
+addHabit = function(){
+
+oldAddHabit();
+
+updateProgress();
+}
+
+const oldDeleteHabit = deleteHabit;
+
+deleteHabit = function(index){
+
+oldDeleteHabit(index);
+
+updateProgress();
+}
+
+updateProgress();
+
+</script>
+
+</body>
+</html>

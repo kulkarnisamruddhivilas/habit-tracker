@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Analytics</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family:Poppins,sans-serif;
+background:#f5f7fa;
+padding:30px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📊 Habit Analytics</h1>
+
+<canvas id="myChart"></canvas>
+
+</div>
+
+<script>
+
+const habits=
+JSON.parse(
+localStorage.getItem("habits")
+)||[];
+
+const completed=
+habits.filter(
+h=>h.completed
+).length;
+
+const pending=
+habits.length-completed;
+
+new Chart(
+document.getElementById("myChart"),
+{
+type:"pie",
+
+data:{
+labels:[
+"Completed",
+"Pending"
+],
+
+datasets:[{
+data:[
+completed,
+pending
+],
+
+backgroundColor:[
+"#00c853",
+"#ff5252"
+]
+}]
+}
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+
+<!-- COVER PAGE -->
+<div id="coverPage" class="cover-page">
+
+    <div class="overlay"></div>
+
+    <div class="book-container">
+
+        <div class="book-icon">📖</div>
+
+        <h1>Purrfect Day</h1>
+
+        <p class="subtitle">
+            AI Habit Tracker & Journal Companion
+        </p>
+
+        <p class="tagline">
+            Build Better Habits • Track Progress • Grow Daily
+        </p>
+
+        <button class="open-btn" onclick="openBook()">
+            ✨ Open My Journal
+        </button>
+
+        <div id="loadingText" class="loading-text">
+            Opening Book...
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+.cover-page{
+    position:fixed;
+    inset:0;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,.55),
+    rgba(0,0,0,.55)
+    ),
+    url("https://images.unsplash.com/photo-1512820790803-83ca734da794")
+    center/cover no-repeat;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+.book-container{
+
+    text-align:center;
+
+    padding:50px;
+
+    border-radius:25px;
+
+    backdrop-filter:blur(15px);
+
+    background:rgba(255,255,255,.12);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    color:white;
+
+    z-index:2;
+
+    animation:fadeUp 1.2s ease;
+}
+
+.book-icon{
+    font-size:90px;
+    margin-bottom:15px;
+    animation:floatBook 3s infinite ease-in-out;
+}
+
+.book-container h1{
+    font-size:60px;
+    margin-bottom:10px;
+    letter-spacing:2px;
+}
+
+.subtitle{
+    font-size:20px;
+    opacity:.9;
+    margin-bottom:10px;
+}
+
+.tagline{
+    font-size:15px;
+    opacity:.8;
+    margin-bottom:30px;
+}
+
+.open-btn{
+
+    padding:15px 45px;
+
+    font-size:18px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:
+    linear-gradient(
+    135deg,
+    #6a5acd,
+    #8a2be2
+    );
+
+    transition:.4s;
+}
+
+.open-btn:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 10px 25px rgba(138,43,226,.5);
+}
+
+.loading-text{
+    display:none;
+    margin-top:20px;
+    font-size:15px;
+    color:#fff;
+    animation:pulse 1s infinite;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes floatBook{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+@keyframes pulse{
+    50%{
+        opacity:.4;
+    }
+}
+
+</style>
+
+<script>
+
+function openBook(){
+
+    document
+    .getElementById("loadingText")
+    .style.display="block";
+
+    document
+    .querySelector(".open-btn")
+    .disabled=true;
+
+    const cover =
+    document.getElementById("coverPage");
+
+    cover.style.transition =
+    "all 1s ease";
+
+    cover.style.opacity = "0";
+
+    cover.style.transform =
+    "scale(1.1)";
+
+    setTimeout(()=>{
+
+        window.location.href =
+        "index.html";
+
+    },1500);
+
+}
+
+</script>
